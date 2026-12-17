@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Planner</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, red, green);
+      background-size: 400% 400%;
+      animation: gradientAnimation 10s ease infinite;
+      color: #fff;
+    }
+
+    @keyframes gradientAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .calendar {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .day {
+      background: #ffcccc;
+      border: 2px solid #ff6666;
+      padding: 20px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 1.2em;
+      font-weight: bold;
+      color: #333;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .day:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 10px #ff6666;
+    }
+
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal.hidden {
+      display: none;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      width: 80%;
+      max-width: 400px;
+      color: #333;
+    }
+
+    .user-data-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .user-data-modal .modal-content {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      width: 80%;
+      max-width: 400px;
+      color: #333;
+    }
+
+    .user-data-modal input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+
+    .user-data-modal button {
+      padding: 10px 20px;
+      background: #ff6666;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+
+    .user-data-modal button:hover {
+      background: #ff3333;
+    }
+  </style>
+</head>
+<body>
+  <div class="user-data-modal">
+    <div class="modal-content">
+      <h2>Welcome to Advanced Planner!</h2>
+      <p>Please enter your details to get started:</p>
+      <form id="user-data-form">
+        <label for="user-name">Name:</label>
+        <input type="text" id="user-name" placeholder="Enter your name" required>
+        <br><br>
+        <label for="user-email">Email:</label>
+        <input type="email" id="user-email" placeholder="Enter your email" required>
+        <br><br>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="calendar">
+    <h1 id="month-year" style="color: darkred; text-align: center;">November 2026</h1>
+    <div style="text-align: center; margin-bottom: 20px;">
+      <button id="prev-month" style="padding: 10px; margin-right: 10px;">Previous</button>
+      <button id="next-month" style="padding: 10px;">Next</button>
+    </div>
+    <div class="days">
+      <!-- Days of the month will be dynamically generated -->
+    </div>
+  </div>
+
+  <script>
+    const userDataModal = document.querySelector('.user-data-modal');
+    const userDataForm = document.getElementById('user-data-form');
+
+    // Show the user data modal when the page loads
+    window.addEventListener('load', () => {
+      userDataModal.classList.remove('hidden');
+    });
+
+    // Handle form submission
+    userDataForm.addEventListener('submit', (event) => {
+      event.preventDefault(); // Prevent the form from refreshing the page
+
+      // Get user input values
+      const userName = document.getElementById('user-name').value;
+      const userEmail = document.getElementById('user-email').value;
+
+      // Store user data (e.g., in localStorage or send to a server)
+      localStorage.setItem('userName', userName);
+      localStorage.setItem('userEmail', userEmail);
+
+      // Hide the modal after submission
+      userDataModal.style.display = 'none';
+
+      // Optionally, display a welcome message
+      alert(`Welcome, ${userName}! Your email (${userEmail}) has been saved.`);
+    });
+  </script>
+</body>
+</html>
